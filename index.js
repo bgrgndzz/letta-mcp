@@ -89,32 +89,6 @@ server.tool(
   }
 );
 
-server.tool(
-  'send-message',
-  'Send a message to a Letta agent in a conversation. Useful for debugging agent behavior by asking the agent questions about why it took certain actions.',
-  {
-    agent_id: z.string().describe('The agent ID'),
-    message: z.string().describe('The message to send to the agent'),
-  },
-  async ({ agent_id, message }) => {
-    const res = await fetch(`${BASE_URL}/v1/agents/${agent_id}/messages`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        messages: [{ role: 'user', content: message }],
-      }),
-      signal: AbortSignal.timeout(120_000),
-    });
-    const text = await res.text();
-
-    if (!res.ok) {
-      throw new Error(`Letta API error (${res.status}): ${text.substring(0, 500)}`);
-    }
-
-    const data = JSON.parse(text);
-    return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] };
-  }
-);
 
 const transport = new StdioServerTransport();
 await server.connect(transport);
