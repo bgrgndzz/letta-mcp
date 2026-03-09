@@ -1,0 +1,21 @@
+{
+  "name": "letta-mcp",
+  "version": "1.0.0",
+  "description": "Read-only MCP server for the Letta API",
+  "bin": {
+    "letta-mcp": "./index.js"
+  },
+  "type": "module",
+  "files": [
+    "index.js"
+  ],
+  "keywords": [
+    "mcp",
+    "letta",
+    "model-context-protocol"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1"
+  }
+}
